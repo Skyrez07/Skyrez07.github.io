@@ -37,11 +37,11 @@ if (contactForm) {
     data.access_key = '6866e136-905d-4278-a31c-11a2cdc8df35';
     data.subject = `Portfolio : message de ${data.name}`;
     if (!isLocal && !data['h-captcha-response']) {
-      status.textContent = 'Coche la case anti-robot avant d’envoyer.';
+      status.textContent = (document.documentElement.lang === 'en' ? 'Tick the anti-robot box before sending.' : 'Coche la case anti-robot avant d’envoyer.');
       return;
     }
     button.disabled = true;
-    status.textContent = 'Envoi en cours...';
+    status.textContent = (document.documentElement.lang === 'en' ? 'Sending...' : 'Envoi en cours...');
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -52,11 +52,11 @@ if (contactForm) {
       if (!response.ok || !result.success) throw new Error(result.message);
       contactForm.reset();
       messageBox.hidden = true;
-      status.textContent = 'Message envoyé, merci !';
+      status.textContent = (document.documentElement.lang === 'en' ? 'Message sent, thank you!' : 'Message envoyé, merci !');
     } catch {
       messageBox.value = `${data.message}\n\nDe : ${data.name} (${data.reply})`;
       messageBox.hidden = false;
-      status.textContent = 'Envoi impossible. Copie le texte ci-dessous et envoie-le sur Discord.';
+      status.textContent = (document.documentElement.lang === 'en' ? 'Sending failed. Copy the text below and send it on Discord.' : 'Envoi impossible. Copie le texte ci-dessous et envoie-le sur Discord.');
     } finally {
       button.disabled = false;
       window.hcaptcha?.reset();
@@ -88,7 +88,9 @@ if (nav) {
   });
 }
 
-// Lien vers la version anglaise.
-if (nav && document.documentElement.lang === 'fr') {
-  nav.insertAdjacentHTML('beforeend', '<a href="en.html">English</a>');
+// Changement de langue.
+if (nav) {
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const en = document.documentElement.lang === 'en';
+  nav.insertAdjacentHTML('beforeend', en ? `<a href="../${page}">Français</a>` : `<a href="en/${page}">English</a>`);
 }

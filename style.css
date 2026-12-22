@@ -123,3 +123,4 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 .project-card>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .project-body{padding:24px;line-height:1.7}
 .project-logo{width:72px;height:72px;border-radius:50%}
+img{max-width:100%}
