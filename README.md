@@ -17,7 +17,7 @@ Portfolio personnel statique en HTML, CSS et JavaScript, responsive mobile/ordin
    pkg update
    pkg install unzip python
    cd ~/storage/downloads
-   unzip -o skyrez_portfolio_v15.zip
+   unzip -o skyrez_portfolio_v16.zip
    cd skyrez_portfolio
    python -m http.server 8000
    ```

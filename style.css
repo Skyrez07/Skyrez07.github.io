@@ -116,3 +116,10 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 .topbar nav,.topbar nav.is-open{display:flex;position:static;flex-direction:row;width:auto;gap:22px;padding:0;background:none;border:0;font-size:11px}
 .topbar nav a,.topbar nav a:nth-child(3),.topbar nav a:last-child{display:inline;padding:0}
 }
+
+/* Projets détaillés */
+.project-list{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.project-card{border:1px solid var(--line);background:#181716}
+.project-card>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.project-body{padding:24px;line-height:1.7}
+.project-logo{width:72px;height:72px;border-radius:50%}

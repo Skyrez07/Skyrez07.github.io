@@ -87,3 +87,8 @@ if (nav) {
     if (event.key === 'Escape') setOpen(false);
   });
 }
+
+// Lien vers la version anglaise.
+if (nav && document.documentElement.lang === 'fr') {
+  nav.insertAdjacentHTML('beforeend', '<a href="en.html">English</a>');
+}
