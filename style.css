@@ -108,3 +108,11 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 .topbar nav{display:none;position:absolute;top:100%;left:0;right:0;width:auto;flex-direction:column;gap:0;padding:6px 6%;background:#11100f;border-bottom:1px solid var(--line);font-size:13px;overflow:visible}
 .topbar nav.is-open{display:flex}
 .topbar nav a,.topbar nav a:nth-child(3),.topbar nav a:last-child{display:block;padding:15px 0}
+
+/* PC : liens visibles en ligne. Mobile et tablette : menu ☰. */
+@media(min-width:1024px){
+.topbar .burger{display:none}
+.topbar .top-contact{margin-left:0}
+.topbar nav,.topbar nav.is-open{display:flex;position:static;flex-direction:row;width:auto;gap:22px;padding:0;background:none;border:0;font-size:11px}
+.topbar nav a,.topbar nav a:nth-child(3),.topbar nav a:last-child{display:inline;padding:0}
+}
